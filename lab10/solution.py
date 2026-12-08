@@ -17,7 +17,7 @@ def matrix_vector_product(matrix, vector):
     return result.tolist
 
 def matrix_multiply(left, right):
-    result = np.array.(left) @ np.array.(right)
+    result = np.array(left) @ np.array(right)
     return result.tolist()
 
 def transpose_matrix(matrix):
