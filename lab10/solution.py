@@ -32,5 +32,5 @@ def tensor_channel_mean(tensor):
     return result.tolist
 
 def point_distance(first, second):
-    dist np.linalg.norm(np.array(first) - np.array(second))
+    dist = np.linalg.norm(np.array(first) - np.array(second))
     return round(float(dist),6)
