@@ -25,7 +25,7 @@ def transpose_matrix(matrix):
 
 def solve_system(matrix, vector):
     x = np.linalg.solve(np.array(matrix,dtype=float), np.array(vector))
-    return np.round(x,6)
+    return np.round(x,6).tolist()
 
 def tensor_channel_mean(tensor):
     result = np.array(tensor, dtype=float).mean(axis=-1)
