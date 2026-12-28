@@ -34,12 +34,42 @@ def plot_category_revenue(records):
     fig.savefig("charts/by_category.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+def plot_rating_histogram(records):
+    '''Гистограмма распределения оценок покупателей'''
+    ratings = [r["rating"] for r in records]
+
+    fig, ax = plt.subplots()
+    ax.hist(ratings, bins=12, color="slateblue", edgecolor="black")
+    ax.set_title("Распределение оценок покупателей")
+    ax.set_xlabel("Оценка (Rating)")
+    ax.set_ylabel("Количество покупок")
+    ax.grid(True, linestyle="--", alpha=0.4)
+    fig.savefig("charts/hist.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+def plot_price_vs_rating(records):
+    '''Точечный график цены товара против рейтинга'''
+    prices = [r["unit_price"] for r in records]
+    ratings = [r["rating"] for r in records]
+
+    fig, ax = plt.subplots()
+    ax.scatter(prices, ratings, alpha=0.5, color="darkorange")
+    ax.set_title("Зависимость оценки от цены за единицу")
+    ax.set_xlabel("Цена за единицу (Unit price)")
+    ax.set_ylabel("Оценка (Rating)")
+    ax.grid(True, linestyle="--", alpha=0.4)
+    fig.savefig("charts/scatter.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
 def main():
     os.makedirs("charts", exist_ok=True)
     records = load_sales_data("data/source.csv")
     plot_monthly_revenue(records)
     plot_category_revenue(records)
-    print("Первые 2 графика сохранены в папку charts/")
+    plot_rating_histogram(records)
+    plot_price_vs_rating(records)
+
+    print("Графики сохранены в папку charts/")
 
 if __name__ == "__main__":
     main()
