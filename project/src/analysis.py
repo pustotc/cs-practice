@@ -39,10 +39,7 @@ def get_revenue_by_month(records):
     by_month = {}
     for row in records:
         date_str = row["date"]
-        if "/" in date_str:
-            m_num = date_str.split("/")[0]
-        else:
-            m_num = date_str.split("-")[1]
+        m_num = date_str.split("/")[0]
         m_name = month_names.get(m_num, f"Месяц {m_num}")
         by_month[m_name] = by_month.get(m_name, 0.0) + calc_revenue(row)
     return by_month
